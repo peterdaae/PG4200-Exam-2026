@@ -21,6 +21,11 @@ public class Task3_mergesort {
         countMerges = 0;
         mergeSort(wines1);
         IO.println("Amount of merges (shuffled): " + countMerges);
+
+        // Same amount of suffles beacuse merge sort does not depend on the order of the elements.
+        // Always divides lists in half recursively until each sublist is only 1 element. Then
+        // merges back in an ordered way. Even tho shuffling may change how many comparations happen
+        // it doesnt change the amount of merge operations.
     }
 
     // KILDER
