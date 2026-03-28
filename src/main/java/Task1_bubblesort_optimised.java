@@ -1,21 +1,27 @@
 import java.util.ArrayList;
+import java.util.Collections;
 
 public class Task1_bubblesort_optimised {
 
     static void main() {
+        ArrayList<Wine> originalWines = DataLoader.readFiles();
+        Timer timer1 = new Timer();
+        Timer timer2 = new Timer();
 
-        ArrayList<Wine> wines = DataLoader.readFiles();
-        Timer timer = new Timer();
+        ArrayList<Wine> wines1 = new ArrayList<>(originalWines);
+        timer1.startTimer();
+        bubbleSort(wines1);
+        timer1.stopTimer();
+        IO.println("Time taken to sort array: " + timer1.timeElapsedMicros() + " micro seconds.");
 
-        timer.startTimer();
-        bubbleSort(wines);
-        timer.stopTimer();
-
-        IO.println("Time taken to sort array: " + timer.timeElapsedMicros() + " micro seconds.");
+        ArrayList<Wine> wines2 = new ArrayList<>(originalWines);
+        Collections.shuffle(wines2);
+        timer2.startTimer();
+        bubbleSort(wines2);
+        timer2.stopTimer();
+        IO.println("Time taken to sort array (randomly shuffle): " + timer2.timeElapsedMicros() + " micro seconds.");
 
     }
-
-    //KILDER
 
     public static int[] bubbleSort(ArrayList<Wine> wines) {
 

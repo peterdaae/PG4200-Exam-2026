@@ -8,19 +8,19 @@ public class Task2_insertionsort {
         Timer timer2 = new Timer();
 
         // Unshuffled wines
-        ArrayList<Wine> wines1 = new ArrayList<>(originalWines); //Makes a copy of the original
+        ArrayList<Wine> wines1 = new ArrayList<>(originalWines);
         timer1.startTimer();
         insertionSort(wines1);
         timer1.stopTimer();
         IO.println("Time taken to sort array: " + timer1.timeElapsedMicros() + " micro seconds.");
 
         // Randomly Shuffled wines
-        ArrayList<Wine> wines2 = new ArrayList<>(originalWines); //Makes a copy of the original
+        ArrayList<Wine> wines2 = new ArrayList<>(originalWines);
         Collections.shuffle(wines2);
         timer2.startTimer();
         insertionSort(wines2);
         timer2.stopTimer();
-        IO.println("Time taken to sort array: " + timer2.timeElapsedMicros() + " micro seconds.");
+        IO.println("Time taken to sort array (randomly shuffle): " + timer2.timeElapsedMicros() + " micro seconds.");
     }
 
     public static void insertionSort(ArrayList<Wine> wines) {
