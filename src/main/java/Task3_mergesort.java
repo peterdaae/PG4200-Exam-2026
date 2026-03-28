@@ -1,18 +1,26 @@
 import java.util.ArrayList;
+import java.util.Collections;
 
 public class Task3_mergesort {
 
-    public static int mergeCount = 0;
+    public static int countMerges = 0;
 
     static void main() {
 
-        ArrayList<Wine> wines = DataLoader.readFiles();
-        Timer timer = new Timer();
+        ArrayList<Wine> originalWines = DataLoader.readFiles();
 
+        // Unshuffled wines.
+        ArrayList<Wine> wines1 = new ArrayList<>(originalWines); //Makes a copy of the original
+        countMerges = 0;
+        mergeSort(wines1);
+        IO.println("Amount of merges (unshuffled): " + countMerges);
 
-        mergeSort(wines);
-
-        IO.println("Amount of merges needed to sort CSV: " + mergeCount);
+        // Shuffled wines.
+        ArrayList<Wine> wines2 = new ArrayList<>(originalWines); //Makes a copy of the original
+        Collections.shuffle(wines2);
+        countMerges = 0;
+        mergeSort(wines1);
+        IO.println("Amount of merges (shuffled): " + countMerges);
     }
 
     // KILDER
@@ -46,7 +54,7 @@ public class Task3_mergesort {
     }
 
     public static void merge(ArrayList<Wine> wines, ArrayList<Wine> leftHalf, ArrayList<Wine> rightHalf) {
-        mergeCount++;
+        countMerges++;
         int leftIndex = 0, rightIndex = 0, currentIndex = 0;
 
         while (leftIndex < leftHalf.size() && rightIndex < rightHalf.size()) {
