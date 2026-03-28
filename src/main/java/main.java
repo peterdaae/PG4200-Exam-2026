@@ -1,10 +1,7 @@
 void main() {
     DataLoader dt = new DataLoader();
     dt.loaDWineData();
+
+    DataPrint dtp = new DataPrint();
+    dtp.printWineTables();
 }
-
-
-/*
-Wine record trenger vi bare "alcohol" kolonne, ingenting annet?
-DataLoader funker ikke helt som det skal
-*/
