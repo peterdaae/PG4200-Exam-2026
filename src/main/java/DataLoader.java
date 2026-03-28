@@ -8,19 +8,23 @@ import java.io.IOException;
 import java.util.ArrayList;
 
 public class DataLoader {
-    static ArrayList<Wine> readFile(String wineFilePath) {
-        // List to store all wines from the CSV file
+    static ArrayList<Wine> readFiles() {
+        String wineRedFilePath = "src/main/resources/winequality-red.csv";
+        String wineWhiteFilePath = "src/main/resources/winequality-white.csv";
         ArrayList<Wine> wines = new ArrayList<>();
+        readFileIntoList(wineRedFilePath, wines);
+        readFileIntoList(wineWhiteFilePath, wines);
+        return wines;
+    }
 
-        try (CSVReader reader = new CSVReaderBuilder(new FileReader(wineFilePath)).withCSVParser(new CSVParserBuilder().withSeparator(';').build()).build()) {
+    private static void readFileIntoList(String path, ArrayList<Wine> wines) {
+        try (CSVReader reader = new CSVReaderBuilder(new FileReader(path))
+                .withCSVParser(new CSVParserBuilder().withSeparator(';').build())
+                .build()) {
+
+            reader.readNext(); // skip header
             String[] row;
-
-            // Skip header row
-            String[] columnTitle = reader.readNext();
-
-            // Loop through the CSV file one row at a time
             while ((row = reader.readNext()) != null) {
-                // Create a new Wine object from the current row
                 Wine wine = new Wine(
                         Double.parseDouble(row[0]),
                         Double.parseDouble(row[1]),
@@ -35,29 +39,23 @@ public class DataLoader {
                         Double.parseDouble(row[10]),
                         Double.parseDouble(row[11])
                 );
-                // Add the Wine object to the list
                 wines.add(wine);
             }
-        } catch (IOException e) {
-            System.err.println("Error reading file: " + wineFilePath);
-        } catch (CsvValidationException e) {
-            System.err.println("Error validating CSV file: " + wineFilePath);
+        } catch (IOException | CsvValidationException e) {
+            System.err.println("Error reading file " + path + ": " + e.getMessage());
         }
-        return wines;
-    }
 
-    ArrayList<Wine> loadRedWineData = DataLoader.readFile("src/main/resources/winequality-red.csv");
-    ArrayList<Wine> loadWhiteWineData = DataLoader.readFile("src/main/resources/winequality-white.csv");
+    }
 
     ArrayList<Double> getAllAlcohol() {
         ArrayList<Double> allAlcohol = new ArrayList<>();
 
-        for (Wine wine : loadRedWineData) {
-            allAlcohol.add(wine.alcohol());
-        }
+        // Read both files and get the combined list
+        ArrayList<Wine> wines = readFiles();
 
-        for (Wine wine : loadWhiteWineData) {
-            allAlcohol.add(wine.alcohol());
+        // Add alcohol value from every wine
+        for (Wine wine : wines) {
+            allAlcohol.add(wine.alcohol()); // or wine.getAlcohol() if your accessor is named that
         }
 
         return allAlcohol;
