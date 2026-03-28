@@ -49,16 +49,17 @@ public class DataLoader {
     ArrayList<Wine> loadRedWineData = DataLoader.readFile("src/main/resources/winequality-red.csv");
     ArrayList<Wine> loadWhiteWineData = DataLoader.readFile("src/main/resources/winequality-white.csv");
 
-    void loaDWineData() {
-        for (Wine redWine : loadRedWineData) {
-            // do something with each red wine
-            System.out.println(redWine);
-        }
-        System.out.println("\n");
-        for (Wine whiteWine : loadWhiteWineData) {
-            // do something with each red wine
-            System.out.println(whiteWine);
+    ArrayList<Double> getAllAlcohol() {
+        ArrayList<Double> allAlcohol = new ArrayList<>();
+
+        for (Wine wine : loadRedWineData) {
+            allAlcohol.add(wine.alcohol());
         }
 
+        for (Wine wine : loadWhiteWineData) {
+            allAlcohol.add(wine.alcohol());
+        }
+
+        return allAlcohol;
     }
 }
