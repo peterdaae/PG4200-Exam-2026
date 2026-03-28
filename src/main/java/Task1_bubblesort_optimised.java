@@ -1,6 +1,6 @@
 import java.util.ArrayList;
 
-public class Task2_bubblesort_optimised {
+public class Task1_bubblesort_optimised {
 
     static void main() {
 
