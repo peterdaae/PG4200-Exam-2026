@@ -32,7 +32,7 @@ public class Task1_bubblesort_unoptimised {
                 }
             }
         }
-        // Returns number of iterations (count) and swaps that can be used for analytics and graphs
+        // Returns that can be later used for benchmarks and analytics
         return new int[]{count, swap};
     }
 
