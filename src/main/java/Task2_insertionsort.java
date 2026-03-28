@@ -1,7 +1,4 @@
-import org.apache.commons.lang3.ObjectUtils;
-
 import java.util.ArrayList;
-import java.util.Random;
 
 public class Task2_insertionsort {
     static void main() {
@@ -16,10 +13,24 @@ public class Task2_insertionsort {
         IO.println("Time taken to sort array: " + timer.timeElapsedMicros() + " micro seconds.");
     }
 
-    public static int[] insertionSort(ArrayList<Wine> wines){
+    public static void insertionSort(ArrayList<Wine> wines) {
+        int i, j;
 
 
-        return null;
+        for (i = 1; i < wines.size(); i++) {
+
+            Wine currentWine = wines.get(i);
+            j = i;
+
+
+            while (j > 0 && wines.get(j - 1).alcohol() > currentWine.alcohol()) {
+                wines.set(j, wines.get(j - 1));
+                j--;
+            }
+
+
+            wines.set(j, currentWine);
+        }
     }
 
 }
