@@ -20,7 +20,6 @@ public class Task1_bubblesort_optimised {
         bubbleSort(wines2);
         timer2.stopTimer();
         IO.println("Time taken to sort array (randomly shuffle): " + timer2.timeElapsedMicros() + " micro seconds.");
-
     }
 
     public static int[] bubbleSort(ArrayList<Wine> wines) {
