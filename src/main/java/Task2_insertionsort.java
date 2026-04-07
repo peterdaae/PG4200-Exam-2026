@@ -2,6 +2,9 @@ import java.util.ArrayList;
 import java.util.Collections;
 
 public class Task2_insertionsort {
+
+    //TODO(VI må forklare godt hva Collection.Swap er og hvorfor vi bruker det heller enn å lage vår egen swap func)
+
     static void main() {
         ArrayList<Wine> originalWines = DataLoader.readFiles();
         Timer timer1 = new Timer();

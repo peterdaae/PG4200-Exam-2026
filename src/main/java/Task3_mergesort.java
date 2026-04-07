@@ -3,6 +3,8 @@ import java.util.Collections;
 
 public class Task3_mergesort {
 
+    //TODO(VI må forklare godt hva Collection.Swap er og hvorfor vi bruker det heller enn å lage vår egen swap func)
+
     public static int countMerges = 0;
 
     static void main() {
