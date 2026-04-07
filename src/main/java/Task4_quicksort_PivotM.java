@@ -21,7 +21,7 @@ public class Task4_quicksort_PivotM {
      * Author: kartik (Manager: geeksforgeeks)
      * Source: https://www.geeksforgeeks.org/dsa/quick-sort-algorithm/
      * Date: 2025
-     * Publisher name: Geeksforgeeks
+     * Publisher name: geeksforgeeks
      *
      * This code has been reworked to be used with ArrayList of the alcohol in from the wines,
      * Also we have decided to use functions from the Collections library for readabillity (explained more in depth in report)

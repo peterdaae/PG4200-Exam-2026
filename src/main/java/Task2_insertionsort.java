@@ -26,6 +26,17 @@ public class Task2_insertionsort {
         IO.println("Time taken to sort array (randomly shuffle): " + timer2.timeElapsedMicros() + " micro seconds.");
     }
 
+    /*
+    * SOURCECODE INSERTION SORT
+    * Title: Insertion Sort in Java
+    * Author: baeldung
+    * Source: https://www.baeldung.com/java-insertion-sort
+    * Date: 2026
+    * Publisher name: Baeldung
+    *
+    * Code has been rewritten to work with ArrayList of wines alcohol content from both reds and whites
+    */
+
     public static void insertionSort(ArrayList<Wine> wines) {
         int i, j;
         for (i = 1; i < wines.size(); i++) {

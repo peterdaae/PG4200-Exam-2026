@@ -24,7 +24,16 @@ public class Task1_bubblesort_unoptimised {
         IO.println("Time taken to sort array (randomly shuffle): " + timer2.timeElapsedMicros() + " micro seconds.");
     }
 
-    // KILDER
+    /*
+     * SOURCECODE BUBBLE SORT
+     * Title: Java Program for Bubble Sort
+     * Author: kartik (Manager: geeksforgeeks)
+     * Source: https://www.geeksforgeeks.org/dsa/java-program-for-bubble-sort/
+     * Date: 2025
+     * Publisher name: geeksforgeeks
+     *
+     * Code has been rewritten to work with ArrayList of wines alcohol content from both reds and whites
+     */
 
     public static int[] bubbleSort(ArrayList<Wine> wines) {
 

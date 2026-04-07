@@ -30,7 +30,16 @@ public class Task3_mergesort {
         // it doesnt change the amount of merge operations.
     }
 
-    // KILDER
+    /*
+     * SOURCECODE MERGESORT CODE
+     * Title: Mergesort
+     * Author: kartik (Manager: geeksforgeeks)
+     * Source: https://www.geeksforgeeks.org/dsa/merge-sort/
+     * Date: 2025
+     * Publisher name: geeksforgeeks
+     *
+     * Code has been rewritten to be used with ArrayList of wines alcohol content
+     * */
 
     public static void mergeSort(ArrayList<Wine> wines) {
 
