@@ -3,6 +3,8 @@ import java.util.Collections;
 
 public class Task4_quicksort_PivotM {
 
+    //TODO(VI må forklare godt hva Collection.Swap er og hvorfor vi bruker det heller enn å lage vår egen swap func)
+
     public static int countComparisons = 0;
     void main(){
         ArrayList<Wine> wines = DataLoader.readFiles();
