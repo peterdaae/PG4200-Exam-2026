@@ -30,8 +30,8 @@ public class Task4_quicksort_PivotR {
     public static int partition(ArrayList<Wine> wines, int low, int high) {
 
         Random random = new Random();
-        int randomIndex = random.nextInt(high - low + 1) + low;
-        Collections.swap(wines, randomIndex, high);
+        int randIndex = random.nextInt(high - low + 1) + low;
+        Collections.swap(wines, randIndex, high);
         double pivot = wines.get(high).alcohol();
 
         int leftIndex = low - 1;
