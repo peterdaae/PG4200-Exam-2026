@@ -4,7 +4,7 @@ import java.util.Collections;
 public class Task4_quicksort_pivotF {
     public static int countComparisons = 0;
 
-    static void main(){
+    void main(){
         ArrayList<Wine> wines = DataLoader.readFiles();
         quicksort(wines, 0, wines.size() - 1);
         IO.println("Number of comparisons to sort the array, when pivot is first element: " + countComparisons);

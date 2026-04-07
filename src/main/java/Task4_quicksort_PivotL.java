@@ -7,10 +7,7 @@ public class Task4_quicksort_PivotL {
 
     void main() {
         ArrayList<Wine> wines = DataLoader.readFiles();
-        Timer timer = new Timer();
-
         quicksort(wines, 0, wines.size() - 1);
-
         IO.println("With the pivot as the last element, the number of comparisons to sort the array are: " + countComparisons);
     }
 
