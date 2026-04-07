@@ -33,7 +33,7 @@ public class Task4_quicksort_PivotM {
         double valueLast = array.get(high).alcohol();
         double valueRandom = array.get(randIndex).alcohol();
 
-        // find median index among low, high, randIndex
+        //TODO re-evaluate this maybe for explain video
         int medianIndex;
         if ((valueFirst <= valueLast && valueLast <= valueRandom) || (valueRandom <= valueLast && valueLast <= valueFirst)) {
             medianIndex = high;
