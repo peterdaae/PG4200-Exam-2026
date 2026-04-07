@@ -15,6 +15,18 @@ public class Task4_quicksort_PivotM {
 
     }
 
+    /*
+     * SOURCECODE QUICKSORT CODE
+     * Title: Quicksort
+     * Author: kartik (Manager: geeksforgeeks)
+     * Source: https://www.geeksforgeeks.org/dsa/quick-sort-algorithm/
+     * Date: 2025
+     * Publisher name: Geeksforgeeks
+     *
+     * This code has been reworked to be used with ArrayList of the alcohol in from the wines,
+     * Also we have decided to use functions from the Collections library for readabillity (explained more in depth in report)
+     * */
+
     public static void quicksort(ArrayList<Wine> array, int low, int high){
         if (low < high){
             int pIndex = partition(array, low, high);

@@ -16,6 +16,18 @@ public class Task4_quicksort_PivotR {
         IO.println("With the pivot as a random element, the number of comparisons to sort the array are: " + countComparisons);
     }
 
+    /*
+     * SOURCECODE QUICKSORT CODE
+     * Title: Quicksort
+     * Author: kartik (Manager: geeksforgeeks)
+     * Source: https://www.geeksforgeeks.org/dsa/quick-sort-algorithm/
+     * Date: 2025
+     * Publisher name: Geeksforgeeks
+     *
+     * This code has been reworked to be used with ArrayList of the alcohol in from the wines,
+     * Also we have decided to use functions from the Collections library for readabillity (explained more in depth in report)
+     * */
+
     public static void quicksort(ArrayList<Wine> wines, int low, int high) {
 
         if (low < high) {
