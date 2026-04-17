@@ -35,7 +35,6 @@ public class Task4_quicksort_pivotF {
     public static int partition(ArrayList<Wine> array, int low, int high){
         double pivot = array.get(low).alcohol();
         int lIndex = low;
-
         for (int rIndex = low + 1; rIndex <= high; rIndex++) {
             countComparisons++;
             if (array.get(rIndex).alcohol() < pivot) {
@@ -43,7 +42,6 @@ public class Task4_quicksort_pivotF {
                 Collections.swap(array, lIndex, rIndex);
             }
         }
-
         Collections.swap(array, low, lIndex);
         return lIndex;
     }
