@@ -3,7 +3,6 @@ import java.util.Collections;
 
 public class Task1_bubblesort_unoptimised {
 
-    //TODO(VI må forklare godt hva Collection.Swap er og hvorfor vi bruker det heller enn å lage vår egen swap func)
 
     static void main() {
         ArrayList<Wine> originalWines = DataLoader.readFiles();

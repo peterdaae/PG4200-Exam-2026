@@ -3,8 +3,6 @@ import java.util.Collections;
 
 public class Task3_mergesort {
 
-    //TODO(VI må forklare godt hva Collection.Swap er og hvorfor vi bruker det heller enn å lage vår egen swap func)
-
     public static int countMerges = 0;
 
     static void main() {
@@ -21,7 +19,7 @@ public class Task3_mergesort {
         ArrayList<Wine> wines2 = new ArrayList<>(originalWines); //Makes a copy of the original
         Collections.shuffle(wines2);
         countMerges = 0;
-        mergeSort(wines1);
+        mergeSort(wines2);
         IO.println("Amount of merges (shuffled): " + countMerges);
 
         // Same amount of shuffles because merge sort does not depend on the order of the elements.
