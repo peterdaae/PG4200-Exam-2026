@@ -39,17 +39,13 @@ public class Task2_insertionsort {
     public static void insertionSort(ArrayList<Wine> wines) {
         int i, j;
         for (i = 1; i < wines.size(); i++) {
-
             Wine currentWine = wines.get(i);
             j = i;
-
             while (j > 0 && wines.get(j - 1).alcohol() > currentWine.alcohol()) {
                 wines.set(j, wines.get(j - 1));
                 j--;
             }
-
             wines.set(j, currentWine);
         }
     }
-
 }
