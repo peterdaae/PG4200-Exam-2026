@@ -26,6 +26,7 @@ public class Task4_quicksort_PivotM {
      * Also we have decided to use functions from the Collections library for readabillity (explained more in depth in report)
      * */
 
+    //Sorts the wines between positions low and high by alcohol content using the quick sort recursively
     public static void quicksort(ArrayList<Wine> array, int low, int high){
         if (low < high){
             int pIndex = partition(array, low, high);
@@ -34,6 +35,7 @@ public class Task4_quicksort_PivotM {
         }
     }
 
+    // Partitions the wines using a median of the three pivot
     public static int partition(ArrayList<Wine> array, int low, int high){
         // choose a random index between low and high
         Random random = new Random();
@@ -42,6 +44,7 @@ public class Task4_quicksort_PivotM {
         double valueFirst = array.get(low).alcohol();
         double valueLast = array.get(high).alcohol();
         double valueRandom = array.get(randIndex).alcohol();
+        //Checks for determining which of the three elements is the median and stores its index
         int medianIndex;
         if ((valueFirst <= valueLast && valueLast <= valueRandom) || (valueRandom <= valueLast && valueLast <= valueFirst)) {
             medianIndex = high;

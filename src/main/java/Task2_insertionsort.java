@@ -36,7 +36,7 @@ public class Task2_insertionsort {
     * Code has been rewritten to work with ArrayList of wines alcohol content from both reds and whites
     */
 
-    
+    //List is split into sorted and unsorted, takes each wine from unsorted part and inserts into correct pos in sorted part
     public static void insertionSort(ArrayList<Wine> wines) {
         int i, j;
         for (i = 1; i < wines.size(); i++) {

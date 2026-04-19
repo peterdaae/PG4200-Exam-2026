@@ -24,6 +24,7 @@ public class Task4_quicksort_PivotL {
      * Also we have decided to use functions from the Collections library for readabillity (explained more in depth in report)
      * */
 
+    //Sorts the wines between positions low and high by alcohol content using the quick sort recursively
     public static void quicksort(ArrayList<Wine> array, int low, int high) {
         if (low < high){
             int pIndex = partition(array, low, high);
