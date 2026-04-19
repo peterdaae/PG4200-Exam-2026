@@ -39,19 +39,19 @@ public class Task3_mergesort {
      * Code has been rewritten to be used with ArrayList of wines alcohol content
      * */
 
-    public static void mergeSort(ArrayList<Wine> wines) {
+    public static void mergeSort(ArrayList<Wine> wines) { // Recursively splits list into sublists until 1 elemnt.
 
         int n = wines.size();
 
         if (n <= 1) {
             return;
-        }
+        } // If the list is of 1 element stop.
 
         int middleIndex = n / 2;
         ArrayList<Wine> leftHalf = new ArrayList<>();
         ArrayList<Wine> rightHalf = new ArrayList<>();
 
-        for (int i = 0; i < middleIndex; i++) {
+        for (int i = 0; i < middleIndex; i++) { //Split loops
             leftHalf.add(wines.get(i));
         }
 
@@ -59,7 +59,7 @@ public class Task3_mergesort {
             rightHalf.add(wines.get(i));
         }
 
-        mergeSort(leftHalf);
+        mergeSort(leftHalf); // Recursive call
         mergeSort(rightHalf);
 
         // Merge the sorted halves together
@@ -71,10 +71,11 @@ public class Task3_mergesort {
         countMerges++;
         int leftIndex = 0, rightIndex = 0, currentIndex = 0;
 
-        while (leftIndex < leftHalf.size() && rightIndex < rightHalf.size()) {
-            if (leftHalf.get(leftIndex).alcohol() < rightHalf.get(rightIndex).alcohol()) {
+        while (leftIndex < leftHalf.size() && rightIndex < rightHalf.size()) { //Check elements from both lists
+            if (leftHalf.get(leftIndex).alcohol() < rightHalf.get(rightIndex).alcohol()) { //Compares elements from both halves and
+                                                                                           // places the smallest one into the final list.”
                 wines.set(currentIndex, leftHalf.get(leftIndex));
-                leftIndex++;
+                leftIndex++; // Moves index
                 currentIndex++;
             } else {
                 wines.set(currentIndex, rightHalf.get(rightIndex));

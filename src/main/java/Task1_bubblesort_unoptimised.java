@@ -46,11 +46,11 @@ public class Task1_bubblesort_unoptimised {
         int swap = 0;
         int n = wines.size();
 
-        for (int i = 0; i < n - 1; i++) {
+        for (int i = 0; i < n - 1; i++) {                  //Controls number of passes
             count++;
 
-            for (int j = 0; j < n - i - 1; j++){
-                if (wines.get(j).alcohol() > wines.get(j + 1).alcohol()) {
+            for (int j = 0; j < n - i - 1; j++){           // Compares adjacent elements
+                if (wines.get(j).alcohol() > wines.get(j + 1).alcohol()) { // If element in wrong order (j bigger than j + 1)
                     Wine temp = wines.get(j);
                     wines.set(j, wines.get(j + 1));
                     wines.set(j + 1, temp);
