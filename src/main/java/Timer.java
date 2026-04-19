@@ -10,16 +10,8 @@ public class Timer {
         endTime = System.nanoTime();
     }
 
-    long timeElapsedNanos(){
-        return (endTime - startTime);
-    }
-
     long timeElapsedMicros() {
         return (endTime - startTime) / 1000;
-    }
-
-    int timeElapsedMilliseconds(){
-        return (int) ((endTime - startTime) / 1_000_000);
     }
 
 }

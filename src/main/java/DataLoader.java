@@ -22,7 +22,7 @@ public class DataLoader {
                 .withCSVParser(new CSVParserBuilder().withSeparator(';').build())
                 .build()) {
 
-            reader.readNext(); // skip header
+            reader.readNext();
             String[] row;
             while ((row = reader.readNext()) != null) {
                 Wine wine = new Wine(
@@ -55,7 +55,7 @@ public class DataLoader {
 
         // Add alcohol value from every wine
         for (Wine wine : wines) {
-            allAlcohol.add(wine.alcohol()); // or wine.getAlcohol() if your accessor is named that
+            allAlcohol.add(wine.alcohol());
         }
 
         return allAlcohol;
