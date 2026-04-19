@@ -11,16 +11,22 @@ public class Task1_bubblesort_unoptimised {
 
         ArrayList<Wine> wines1 = new ArrayList<>(originalWines);
         timer1.startTimer();
-        bubbleSort(wines1);
+        int[] result1 = bubbleSort(wines1);
         timer1.stopTimer();
         IO.println("Time taken to sort array: " + timer1.timeElapsedMicros() + " micro seconds.");
+        IO.println("Passes: " + result1[0]);
+        IO.println("Swaps: " + result1[1]);
+
+        IO.println();
 
         ArrayList<Wine> wines2 = new ArrayList<>(originalWines);
         Collections.shuffle(wines2);
         timer2.startTimer();
-        bubbleSort(wines2);
+        int[] result2 = bubbleSort(wines2);
         timer2.stopTimer();
         IO.println("Time taken to sort array (randomly shuffle): " + timer2.timeElapsedMicros() + " micro seconds.");
+        IO.println("Passes: " + result2[0]);
+        IO.println("Swaps: " + result2[1]);
     }
 
     /*
