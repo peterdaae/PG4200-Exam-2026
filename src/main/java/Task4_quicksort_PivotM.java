@@ -35,16 +35,13 @@ public class Task4_quicksort_PivotM {
     }
 
     public static int partition(ArrayList<Wine> array, int low, int high){
-        // choose a random index between low and high (inclusive)
+        // choose a random index between low and high
         Random random = new Random();
         int randIndex = random.nextInt(high - low + 1) + low;
-
         // values for first, last and random
         double valueFirst = array.get(low).alcohol();
         double valueLast = array.get(high).alcohol();
         double valueRandom = array.get(randIndex).alcohol();
-
-        //TODO re-evaluate this maybe for explain video
         int medianIndex;
         if ((valueFirst <= valueLast && valueLast <= valueRandom) || (valueRandom <= valueLast && valueLast <= valueFirst)) {
             medianIndex = high;
@@ -53,13 +50,10 @@ public class Task4_quicksort_PivotM {
         } else {
             medianIndex = randIndex;
         }
-
-        // move chosen median pivot to 'low' so the rest of the code can remain unchanged
+        // move chosen median pivot to low so rest of code can remain not changed
         Collections.swap(array, low, medianIndex);
-
         double pivot = array.get(low).alcohol();
         int lIndex = low;
-
         for (int rIndex = low + 1; rIndex <= high; rIndex++) {
             countComparisons++;
             if (array.get(rIndex).alcohol() < pivot) {
@@ -67,7 +61,6 @@ public class Task4_quicksort_PivotM {
                 Collections.swap(array, lIndex, rIndex);
             }
         }
-
         Collections.swap(array, low, lIndex);
         return lIndex;
     }

@@ -34,29 +34,20 @@ public class Task4_quicksort_PivotR {
             quicksort(array, pIndex + 1, high);
         }
     }
-
     public static int partition(ArrayList<Wine> array, int low, int high) {
-
         Random random = new Random();
         int randIndex = random.nextInt(high - low + 1) + low;
         Collections.swap(array, randIndex, high);
         double pivot = array.get(high).alcohol();
-
         int leftIndex = low - 1;
-
         for (int rightIndex = low; rightIndex < high; rightIndex++){
-
             countComparisons++;
-
             if (array.get(rightIndex).alcohol() < pivot) {
                 leftIndex++;
                 Collections.swap(array, leftIndex, rightIndex);
             }
-
         }
-
         Collections.swap(array, leftIndex + 1, high);
-
         return leftIndex + 1;
     }
 }
