@@ -22,10 +22,10 @@ public class Task3_mergesort {
         mergeSort(wines2);
         IO.println("Amount of merges (shuffled): " + countMerges);
 
-        // Same amount of shuffles because merge sort does not depend on the order of the elements.
+        // Same amount of merges because merge sort does not depend on the order of the elements.
         // Always divides lists in half recursively until each sublist is only 1 element. Then
-        // merges back in an ordered way. Even tho shuffling may change how many comparations happen
-        // it doesnt change the amount of merge operations.
+        // merges back in an ordered way. Even though shuffling may change how many comparisons happen
+        // it doesn't change the amount of merge operations.
     }
 
     /*
@@ -39,7 +39,7 @@ public class Task3_mergesort {
      * Code has been rewritten to be used with ArrayList of wines alcohol content
      * */
 
-    public static void mergeSort(ArrayList<Wine> wines) { // Recursively splits list into sublists until 1 elemnt.
+    public static void mergeSort(ArrayList<Wine> wines) { // Recursively splits list into sublists until 1 element.
 
         int n = wines.size();
 
@@ -73,7 +73,7 @@ public class Task3_mergesort {
 
         while (leftIndex < leftHalf.size() && rightIndex < rightHalf.size()) { //Check elements from both lists
             if (leftHalf.get(leftIndex).alcohol() < rightHalf.get(rightIndex).alcohol()) { //Compares elements from both halves and
-                                                                                           // places the smallest one into the final list.”
+                                                                                           // places the smallest one into the final list.
                 wines.set(currentIndex, leftHalf.get(leftIndex));
                 leftIndex++; // Moves index
                 currentIndex++;

@@ -24,7 +24,7 @@ public class Task4_quicksort_PivotR {
      * Publisher name: geeksforgeeks
      *
      * This code has been reworked to be used with ArrayList of the alcohol in from the wines,
-     * Also we have decided to use functions from the Collections library for readabillity (explained more in depth in report)
+     * Also we have decided to use functions from the Collections library for readability (explained more in depth in report)
      * */
 
     //Sorts the wines between positions low and high by alcohol content using the quick sort recursively
